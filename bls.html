@@ -78,12 +78,12 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 
   <div class="w3-row w3-padding-64">
     <div class="w3-twothird w3-container">
-      <h1 class="w3-text-teal">Basic Life Support</h1>
+      <h1 class="w3-text-teal">Basic Life Support Algorithms</h1>
       <p>The <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/algorithms" target="_blank">2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care</a> algorithms list the following 3 basic life support algorithms. Advanced life support and neonatal resuscitation are not covered as the intent is to cover scenerios that one might encounter in daily life such as at home or a ball park.</p>
       <p>The age ranges for the basic life support algorithms are defined as follows:</p> 
         <ul style="list-style-type:disc;">
           <li>Pediatric: From infancy (excludes resuscitation of the newborn infant) until signs of puberty (breast development in females and presence axiallary hair in males).          
-          <li>Adult: From igns of puberty and beyond (breast development in females and presence axiallary hair in males)</li>
+          <li>Adult: From signs of puberty and beyond (breast development in females and presence axiallary hair in males)</li>
         </ul>  
 
       <p>Management of foreign-body airway obstruction has been integrated with basic life support as cardiopulmonary resuscitation is begun if a person with a foreign-body airway obstruction becomes unresponsive. The foreign-body airway obstruction algorithms will be covered later in this website.</p>
@@ -100,19 +100,23 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
         <br>
         <!-- <p class="w3-teal" style="padding: 6px 10px; ">Algorithm 1</p> -->
         <hr class="separator"> 
+
+        <h5><a href="#" id="openModalLink" class="modal_link" onclick="document.getElementById('Adult').style.display='block'">Adult</a>  Basic Life Support Algorithm for Healthcare Professionals</h5>
         <img class="resized-image" src="images/adultbls.jpg" alt="Adult Basic Life Support Algorithm for Healthcare Professionals">   
         <br>
         <br>
         <!-- <p class="w3-teal" style="padding: 6px 10px; ">Algorithm 2</p> -->
         <hr class="separator"> 
         <br>
-        <img class="resized-image" src="images/ped_bls_single.jpg" alt="Pediatric BLS Algorithm – Single Rescuer">  
+        <h5>Pediatric Basic Life Suppot Algorithm (Infants to Puberty) for Health Care Professionals–Single Rescuer</h5>
+        <img class="resized-image" src="images/ped_bls_single.jpg" alt="Pediatric Basic Life Suppot Algorithm (Infants to Puberty) for Health Care Professionals–Single Rescuer">  
         <br>
         <br>
         <!-- <p class="w3-teal" style="padding: 6px 10px; ">Algorithm 3</p> -->
         <hr class="separator"> 
         <br>
-        <img class="resized-image" src="images/ped_bls_two.jpg" alt="Pediatric BLS Algorithm – 2 or more Rescuers">    
+        <h5>Pediatric Basic Life Support Algorithm (Infants to Puberty) for Health Care Professionals–2 or More Rescuers</h5>
+        <img class="resized-image" src="images/ped_bls_two.jpg" alt="Pediatric Basic Life Support Algorithm (Infants to Puberty) for Health Care Professionals–2 or More Rescuers">    
         <br>
         <br>
         
@@ -798,7 +802,27 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 
 
 
-  
+  <!--MODALS------------------------------------------------------------>
+<div id="Adult" class="w3-modal">
+  <div class="w3-modal-content w3-card-4 w3-animate-zoom">
+    <header class="w3-container w3-teal">
+      <span onclick="document.getElementById('Adult').style.display='none'"
+      class="w3-button w3-display-topright">&times;</span>
+      <h2>BLS Age Categorys</h2>
+    </header>
+    <div class="w3-container">
+      <p>The age ranges for the basic life support algorithms are defined as follows:</p> 
+        <ul style="list-style-type:disc;">
+          <li>Pediatric: From infancy (excludes resuscitation of the newborn infant) until signs of puberty (breast development in females and presence axiallary hair in males).          
+          <li>Adult: From signs of puberty and beyond (breast development in females and presence axiallary hair in males)</li>
+        </ul>  
+    </div>
+  </div>
+</div>
+
+
+
+
 
   
 <!-- END MAIN -->
@@ -830,6 +854,36 @@ function w3_close() {
 }
 
 
+
+// Control Modal closing and scroll position
+let y;
+window.onclick = function(event) 
+{
+ let text = event.target.tagName;
+//  alert("tagName: " + text);
+  if (text == "DIV") 
+    {
+      if (event.target.classList.contains("w3-modal")) 
+        {  
+          event.target.style.display = "none";
+          // document.body.style.overflow = "auto";
+          //  window.scrollTo(0, document.body.scrollHeight);
+          window.scrollTo(0, y);
+          // alert("DIV: " + text);
+        }
+    }
+ else if (text == "SPAN") 
+    {
+      // alert("SPAN: " + text);
+      window.scrollTo(0, y);
+    }
+else if (text == "A") 
+  {
+    window.scrollPosition = window.scrollY;
+    y= window.scrollY;
+    // alert("A: " + y);
+  }
+}
 
 
 </script>

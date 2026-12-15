@@ -24,6 +24,7 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 
 
 
+
 </style>
 </head>
 <body>
@@ -100,6 +101,9 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 <!-- Main content: shift it to the right by 250 pixels when the sidebar is visible -->
 <div class="w3-main" style="margin-left:250px">
 
+ 
+
+
   <div class="w3-row w3-padding-64">
     <div class="w3-twothird w3-container">
       <h1 class="w3-text-teal">Introduction to Memory System Techniques/Basic Life Support Algorithms</h1>
@@ -129,7 +133,13 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
     </div>
   </div>
 
+ 
+
   <p>About the author</p>
+  <p>not memory expert</p>
+  <p>demonstrate how none experts can use memory system techniques</p>
+  <P>biigest difference between me and you confidence - know it will work, 1st presentation carried my notes for last time</P>
+  <p>Shawn, book</p>
 
   <div class="w3-row w3-padding-64">
     <div class="w3-twothird w3-container">
@@ -151,6 +161,10 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
       <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
     </div>
   </div>
+
+
+ 
+
 
 
 
@@ -184,6 +198,20 @@ function w3_close() {
 }
 
 
+
+// Modal stuff
+window.onclick = function(event) 
+{
+ let text = event.target.tagName;
+ if (text == "DIV") 
+ {
+  if (event.target.classList.contains("w3-modal")) 
+  {
+    event.target.style.display = "none";
+  }
+ }
+
+}
 
 
 </script>
