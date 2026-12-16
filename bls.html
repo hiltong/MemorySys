@@ -33,10 +33,23 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
   color: #FF0000;
 }
 
+
+.modal-content-container{
+overflow-y:auto; 
+max-height:80vh; 
+width:100%;
+}
+
+
+/* html, body{
+  overflow: hidden;
+} */
+
+
 </style>
-</style>
+
 </head>
-<body>
+<body >
   <!-- Scroll button -->
 <button onclick="topFunction()" id="scrollBtn" title="Go to top">Top</button>
 
@@ -687,6 +700,7 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
   <!--MODALS------------------------------------------------------------>
   <!-- -------------------------------------------------------------- -->
   <!-- ------------------------------------------------------------- -->
+
   <!-- AgeBLS -->
 <div id="AgeBLS" class="w3-modal">
   <div class="w3-modal-content w3-card-4 w3-animate-zoom">
@@ -704,34 +718,68 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
     </div>
     <footer class="w3-container w3-teal">
       <p>Referrence: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care</p>
+    </footer>
   </div>
 </div>
+
 <!-- Shockable -->
-<div id="Shockable" class="w3-modal">
-  <div class="w3-modal-content w3-card-4 w3-animate-zoom">
+<div id="Shockable" class="w3-modal" >
+  <div class="w3-modal-content w3-card-4 w3-animate-zoom" >
     <header class="w3-container w3-teal">
       <span onclick="document.getElementById('Shockable').style.display='none'"
       class="w3-button w3-display-topright">&times;</span>
       <h2>Rhythms</h2>
     </header>
-    <div class="w3-container">
-      <p>Shockable rhythms:</p> 
-        <ul style="list-style-type:disc;">
-          <li>Ventricular Fibrillation (VF)
+    <div class="w3-container modal-content-container" >
+      <h5 class="w3-text-teal">Shockable Rhythms</h5>
+      <!-- <p><b>Shockable rhythms:</b></p>  -->
+        <ol style="list-style-type:decimal;">
+          <li><b>Ventricular Fibrillation</b>
             <ul>
-              <li><img src="images/vfib.jpg" style=" width:100%; max-width:500px; height:auto;" alt="ventricular fibrillation"></li>
+              <li>Pulse: Absent.</li>
+              <li style="list-style: none;"><img src="images/vfib.jpg" style=" width:100%; max-width:500px; height:auto;" alt="ventricular fibrillation"></li>
+
+              <li>Rate: Irregular and chaotic.</li>
+              <li>Rhythm: Irregular, disorganized and chaotic. No discernible P, QRS or T waves.</li>
+              <li>Amplitudes: Variable coarse waveforms.</li>
             </ul>
           </li>         
-          <li>Pulseless Ventricular Tachycardia (pVT)</li>
-        </ul> 
-        <p>Nonshockable rhythms:</p> 
-        <ul style="list-style-type:disc;">
-          <li>Asystole </li>        
-          <li>Pulseless electrical activity (PEA)</li>
-        </ul>   
+          <li><b>Pulseless Ventricular Tachycardia</b>
+            <ul>
+              <li>Pulse: XXX</li>
+              <li style="list-style: none;"><img src="images/vtach.jpg" style=" width:100%; max-width:500px; height:auto;" alt="ventricular tachycardia"></li>             
+              <li>Rate: XXX</li>
+              <li>Rhythm: Regular, rapid. No visable P waves Wide ORS (> 140 ms)</li>
+              <li>Amplitudes: XXX</li>
+              </ul>
+          </li>
+        </ol> 
+      <h5 class="w3-text-teal">Nonshockable rhythms</h5>
+      <!-- <p>Nonshockable rhythms:</p>  -->
+        <ol style="list-style-type:decimal;">
+          <li><b>Asystole</b>
+            <ul>
+              <li>Pulse: Absent.</li>
+              <li style="list-style: none;"><img src="images/asystole.jpg" style=" width:100%; max-width:500px; height:auto;" alt="ventricular fibrillation"></li>
+              <li>Rate: Irregular and chaotic.</li>
+              <li>Rhythm: Irregular, disorganized and chaotic. No discernible P, QRS or T waves.</li>
+              <li>Amplitudes: Variable coarse waveforms.</li>
+            </ul>
+          </li>        
+          <li><b>Pulseless electrical activity</b>
+            <ul>
+              <li>Pulse: Absent.</li>
+              <li style="list-style: none;"><img src="images/pea.jpg" style=" width:100%; max-width:500px; height:auto;" alt="ventricular fibrillation"></li>
+              <li>Rate: Irregular and chaotic.</li>
+              <li>Rhythm: Regular organized rhythm.</li>
+              <li>Amplitudes: XXX.</li>
+            </ul>
+          </li>
+        </ol>   
     </div>
     <footer class="w3-container w3-teal">
       <p>Referrence: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care</p>
+    </footer>
   </div>
 </div>
 
@@ -770,6 +818,7 @@ function w3_close() {
 
 // Control Modal closing and scroll position
 let y;
+let x = document.getElementsByTagName("html")[0];
 window.onclick = function(event) 
 {
  let text = event.target.tagName;
@@ -783,18 +832,28 @@ window.onclick = function(event)
           //  window.scrollTo(0, document.body.scrollHeight);
           window.scrollTo(0, y);
           // alert("DIV: " + text);
+
+           x.setAttributeNS(null, "style", "overflow: auto;");
         }
     }
  else if (text == "SPAN") 
     {
-      // alert("SPAN: " + text);
+      // alert("SPAN 1: " + text);
       window.scrollTo(0, y);
+      x.setAttributeNS(null, "style", "overflow: auto;");
+      // alert("SPAN 2: " + text);
     }
 else if (text == "A") 
   {
     window.scrollPosition = window.scrollY;
-    y= window.scrollY;
-    // alert("A: " + y);
+    y = window.scrollPosition;
+    
+    // const x = document.getElementsByTagName("html")[0];
+    // alert("x: " + x.innerHTML);
+
+    x.setAttributeNS(null, "style", "overflow: hidden;");
+
+    // alert("A: " + text);
   }
 }
 
