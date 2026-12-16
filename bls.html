@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" >
 <head>
 <title>BLS</title>
 <meta charset="UTF-8">
@@ -40,10 +40,27 @@ max-height:80vh;
 width:100%;
 }
 
+/* Width */
+::-webkit-scrollbar {
+  width: 20px;
+}
 
-/* html, body{
-  overflow: hidden;
-} */
+/* Track */
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px grey; 
+  border-radius: 10px;
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: red; 
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #b30000; 
+}
 
 
 </style>
