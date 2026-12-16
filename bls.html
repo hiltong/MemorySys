@@ -34,33 +34,21 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 }
 
 
+/* MODAL HYPERLINKS ---*/
+.modal_link{
+  text-decoration: underline;
+  /* text-decoration: underline wavy red; */
+  text-decoration-color: red;
+  text-decoration-thickness: 1px;
+  border-bottom: 1px solid red;
+}
+/* Modal size */
 .modal-content-container{
 overflow-y:auto; 
 max-height:80vh; 
 width:100%;
 }
 
-/* Width */
-::-webkit-scrollbar {
-  width: 20px;
-}
-
-/* Track */
-::-webkit-scrollbar-track {
-  box-shadow: inset 0 0 5px grey; 
-  border-radius: 10px;
-}
- 
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: red; 
-  border-radius: 10px;
-}
-
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: #b30000; 
-}
 
 
 </style>
@@ -752,22 +740,17 @@ width:100%;
       <!-- <p><b>Shockable rhythms:</b></p>  -->
         <ol style="list-style-type:decimal;">
           <li><b>Ventricular Fibrillation</b>
-            <ul>
-              <li>Pulse: Absent.</li>
+            <ul>              
               <li style="list-style: none;"><img src="images/vfib.jpg" style=" width:100%; max-width:500px; height:auto;" alt="ventricular fibrillation"></li>
-
-              <li>Rate: Irregular and chaotic.</li>
-              <li>Rhythm: Irregular, disorganized and chaotic. No discernible P, QRS or T waves.</li>
-              <li>Amplitudes: Variable coarse waveforms.</li>
+              <li>Pulse: Absent. If ventricular fibrillation it is always cardiac arrest and needs immediate CPR and defibrillation.</li>
+              <li>EKG: Irregular and chaotic. No discernible P, QRS or T waves.</li>
             </ul>
           </li>         
-          <li><b>Pulseless Ventricular Tachycardia</b>
-            <ul>
-              <li>Pulse: XXX</li>
+          <li><b>(Pulseless) Ventricular Tachycardia</b>
+            <ul>             
               <li style="list-style: none;"><img src="images/vtach.jpg" style=" width:100%; max-width:500px; height:auto;" alt="ventricular tachycardia"></li>             
-              <li>Rate: XXX</li>
-              <li>Rhythm: Regular, rapid. No visable P waves Wide ORS (> 140 ms)</li>
-              <li>Amplitudes: XXX</li>
+              <li>Pulse: Varies. If absent it is cardiac arrest and needs immediate CPR and defibrillation. If present and stable needs antiarrhythmic drugs. If present and unstable needs synchronized cardioversion.</li>
+              <li>EKG: Regular, rapid 100-250 bpm. Wide ORS, no visable P waves. </li>
               </ul>
           </li>
         </ol> 
@@ -776,20 +759,18 @@ width:100%;
         <ol style="list-style-type:decimal;">
           <li><b>Asystole</b>
             <ul>
-              <li>Pulse: Absent.</li>
-              <li style="list-style: none;"><img src="images/asystole.jpg" style=" width:100%; max-width:500px; height:auto;" alt="ventricular fibrillation"></li>
-              <li>Rate: Irregular and chaotic.</li>
-              <li>Rhythm: Irregular, disorganized and chaotic. No discernible P, QRS or T waves.</li>
-              <li>Amplitudes: Variable coarse waveforms.</li>
+              <li style="list-style: none;"><img src="images/asystole.jpg" style=" width:100%; max-width:500px; height:auto;" alt="asystole"></li>
+              <li>Pulse: Absent. Nonshockable, needs CPR, epinephrine, and a search for reversible causes.</li>
+              <li>Rhythm: Straight line. No discernible P, QRS or T waves.</li>
+              <!-- <li>Amplitudes: Variable coarse waveforms.</li> -->
             </ul>
           </li>        
           <li><b>Pulseless electrical activity</b>
             <ul>
-              <li>Pulse: Absent.</li>
-              <li style="list-style: none;"><img src="images/pea.jpg" style=" width:100%; max-width:500px; height:auto;" alt="ventricular fibrillation"></li>
-              <li>Rate: Irregular and chaotic.</li>
-              <li>Rhythm: Regular organized rhythm.</li>
-              <li>Amplitudes: XXX.</li>
+              <li style="list-style: none;"><img src="images/pea.jpg" style=" width:100%; max-width:500px; height:auto;" alt="pulseless electrical activity"></li>
+              <li>Pulse: Absent. Nonshockable, needs CPR, epinephrine, and a search for reversible causes.</li>
+              <li>EKG: Regular organized rhythm.</li>
+
             </ul>
           </li>
         </ol>   
@@ -862,15 +843,18 @@ window.onclick = function(event)
     }
 else if (text == "A") 
   {
-    window.scrollPosition = window.scrollY;
-    y = window.scrollPosition;
-    
-    // const x = document.getElementsByTagName("html")[0];
-    // alert("x: " + x.innerHTML);
+    let f = event.target.classList[0];    
+    if (event.target.classList.contains("modal_link"))
+    {
+        window.scrollPosition = window.scrollY;
+        y = window.scrollPosition;
+        // const x = document.getElementsByTagName("html")[0];
+        // alert("x: " + x.innerHTML);
+        x.setAttributeNS(null, "style", "overflow: hidden;");
+        // alert("A: " + text);
+    } 
 
-    x.setAttributeNS(null, "style", "overflow: hidden;");
-
-    // alert("A: " + text);
+ 
   }
 }
 
