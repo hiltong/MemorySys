@@ -35,8 +35,8 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
   text-align: left;
   color: teal;
   /* background: white; */
-  /* background-color: white; */
-  background:#f0f0f0;
+  background-color: white;
+  /* background:#f0f0f0; */
   display: block;
   /* border:none; */
   /* border-color: black; */
@@ -130,19 +130,22 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 <!-- Main content: shift it to the right by 250 pixels when the sidebar is visible -->
 <div class="w3-main" style="margin-left:250px">
 
-   /* Top | right | bottom | left */   
-  <h1 class="w3-text-teal" style="padding: 0px 0px 0px 10px; margin: 64px 0px 0px 0px; background-color: gainsboro;">Title of this page</h1>
+   <!-- /* Top | right | bottom | left */    -->
+  <h1 class="w3-text-teal" style="padding: 0px 0px 0px 10px; margin: 64px 0px 0px 0px; background-color: white;">Title of this page</h1>
 
 
       
   <div class="w3-row accordian" style="padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;">
 
-    <Button class="hg-accBtn " onclick="AccToggle('test')" ><h2 class="w3-text-teal" >Testing Accordian <span id="test_c" class="hg-NavLinkChevron  floating" ></span></h2></Button>
+   
+    <Button class="hg-accBtn" onclick="AccToggle('test')" ><h2 class="w3-text-teal" >Testing Accordian <span id="test_c" class="hg-NavLinkChevron  floating" ></span></h2></Button>
 
     <!-- <Button class="hg-accBtn" onclick="AccToggle('test')"><h2 class="w3-text-teal" >Testing Accordian <span id="test_c" class="hg-NavLinkChevron" style="vertical-align: middle;"></span></h2></Button> -->
 
-    <div id="test" class="hg-accDivMain" > 
-      <div class="w3-twothird w3-container" style="margin: 0px 0px 60px 0px;">
+     <!-- /* Top | right | bottom | left */ -->
+
+    <div id="test" class="hg-accDivMain" style="margin: 0px 0px 0px 0px;"> 
+      <div class="w3-twothird w3-container" style="background-color: #ebebeb; border-radius: 10px;">
         <!-- <h2 class="w3-text-teal">Testing Accordian</h2> -->
         <p>The following mental visual images of the Fish Baits algorithm that I used. Again remember your own images that first come to your mind for each piece of information are usually better.</p>     
         <p>Let's walk through the algorithm and practice.</p>
@@ -163,13 +166,13 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 
 
 <div class="w3-row  accordian">
-
+     <!-- <div class="w3-twothird w3-container"> -->
     <Button class="hg-accBtn " onclick="AccToggle('test2')" ><h2 class="w3-text-teal" >Testing Ab Accordian With Very Long Title and Description<span id="test2_c" class="hg-NavLinkChevron  floating" ></span></h2></Button>
+      <!-- </div> -->
 
-    <!-- <Button class="hg-accBtn" onclick="AccToggle('test')"><h2 class="w3-text-teal" >Testing Accordian <span id="test_c" class="hg-NavLinkChevron" style="vertical-align: middle;"></span></h2></Button> -->
 
     <div id="test2" class="hg-accDivMain"> 
-      <div class="w3-twothird w3-container">
+      <div class="w3-twothird w3-container" style="background-color: #ebebeb; border-radius: 10px;">
         <!-- <h2 class="w3-text-teal">Testing Accordian</h2> -->
         <p>The following mental visual images of the Fish Baits algorithm that I used. Again remember your own images that first come to your mind for each piece of information are usually better.</p>     
         <p>Let's walk through the algorithm and practice.</p>
