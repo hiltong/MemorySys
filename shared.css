@@ -1,18 +1,104 @@
-/* ------------------------------------------------------------------------------------------------------------- */
+
+/* Font Sizes------------------------------------------------------------------------------------------------------------ */
+h1{
+   font-size:30px;
+   padding: 0px 0px 0px 10px;
+   margin: 64px 0px 0px 0px;
+   background-color: white;
+}
+h2{
+  font-size:24px;
+}
+
+/* Accordian Stuff-------------------------------------------------------------------------------------------------------------- */
+/* accordian btn show/hide */
+.hg-accBtn {
+  /* Top | right | bottom | left */
+  padding: 4px 16px 0px 4px;
+  margin: 0px 0px 0px 0px;
+  /*seperates accordians so can see shadow*/
+  white-space: normal;
+  /*lets words wrap in accordian button*/
+  text-align: left;
+  color: teal;
+  /* background: white; */
+  background-color: white;
+  /* background:#f0f0f0; */
+  display: block;
+  /* border:none; */
+  /* border-color: black; */
+  border-top-width: 0px;
+  border-bottom-width: 0px;
+  /* border-left: solid black 0.2px; */
+  /* border-left: solid white 0.2px; */
+  border-left: #f3f3f3   0.2px;;
+  border-right-width: 0px;
+  width: 100%;
+  /* font-size: 1.2em; */
+   font-size: 24px;
+  /* font-weight: bold; */
+  text-decoration: none;
+  cursor: pointer;
+  /* border-top: 1px solid#ccc ; */
+}
+
+/* accordian btn show/hide span chevron */
+.hg-NavLinkChevron {
+  /* float: right; */
+  /* color: lightcoral; */
+  /* margin: 0px; */
+  /* font-size: 18px; */
+  float: left;
+  font-size: 24px;
+  /* vertical-align: middle;  */
+  /* margin: 0px;  */
+  color: teal;
+  margin-right: 6px;
+}
+
+/* accordian div class that is  shown/hiden */
+.hg-accDivMain {
+  display: none;
+  margin: 0px 0px 0px 0px;
+  /* margin-top: -12px; */
+  /* margin-top: -10px; */
+  /* margin-bottom: 16px; */
+  /* color: darkslategray; */
+  /* border-radius: 5px;/ */
+  border-top-width: 0px;
+  border-bottom-width: 0px;
+  /* border-left: solid black 0.2px; */
+  border-right-width: 0px;
+  /* background: rgb(240, 252, 255); */
+  background: white;
+  /* background-color: #f3f3f3; */
+  /* background:lightgoldenrodyellow; */
+  /* background-image: linear-gradient(to bottom, lightgoldenrodyellow , white); */
+  padding-top: 1px;
+  padding-left: 6px;
+  padding-bottom: 0px;
+}
+
+.hg-accDivContent{
+  background-color: #ebebeb;
+  border-radius: 10px;
+}
+
+
+/* ------------------------------------------------------------------------------------------------------------------- */
 /* Add space at bottom of each page */
 body {
     padding-bottom: 80px; /* Adjust as needed */
     /* margin: 0; Remove default margin */
 }
 
-
+/* ------------------------------------------------------------------------------------------------------------------------ */
 
 .resized-image {
   width: 100%;
   height: auto;
   max-width: 100%;
 }
-
 
 
 

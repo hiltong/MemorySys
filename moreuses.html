@@ -26,7 +26,7 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 
 </style>
 </head>
-<body>
+<body onload="SetUpPage(`moreuses`)" onbeforeunload="SaveScrollPosition(`moreuses`)">
   <!-- Scroll button -->
 <button onclick="topFunction()" id="scrollBtn" title="Go to top">Top</button>
 
@@ -71,86 +71,194 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 <!-- Main content: shift it to the right by 250 pixels when the sidebar is visible -->
 <div class="w3-main" style="margin-left:250px">
 
-  <div class="w3-row w3-padding-64">
-    <div class="w3-twothird w3-container">
-      <h1 class="w3-text-teal">More Uses of Memory Methods</h1>
-      <p>There are many uses for memory methods, really thing that requires memory. Listed below are some additional uses and most of them are much simpler than remembering CPR.</p>
-      <p>Foreign langauges (chap 7), retaining reading material (chap ) names and faces (chap 8) absentmindedness (chap 9) all chapters good ex of mental images and associations </p>
-    </div>
-    <div class="w3-third w3-container">
-      <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
-      <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
-    </div>
+  <h1 class="w3-text-teal" >More Uses</h1>
+
+  
+<div class="w3-row  accordian">
+     <!-- <div class="w3-twothird w3-container"> -->
+    <Button class="hg-accBtn " onclick="AccToggle('todolists')" ><h2 class="w3-text-teal" >To Do Lists<span id="todolists_c" class="hg-NavLinkChevron  floating" ></span></h2></Button>
+    <!-- </div> -->
+    <div id="todolists" class="hg-accDivMain"> 
+      <div class="w3-twothird w3-container hg-accDivContent" >
+        <p>Say my wife asks me to the grocery store the floowing day when a I run errands to buy a rotisery chicken, can of whipped cream, bottled water and lemon icecream</p>
+        <p>Now the day before I review my to do lists for the next day. I need to get gas in the car, go to the grocery store and pick up clothes at the cleaners.</p>
+        <p>shopping mlists, errands</p>
+        <p>Shopping at lowes Aisle 52|Bay 11</p>
+      </div>
+      <div class="w3-third w3-container">
+        <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
+        <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
+      </div>
+    </div> 
   </div>
 
-  <div class="w3-row ">
-    <div class="w3-twothird w3-container">
-      <h1 class="w3-text-teal">Lists & To Do Lists</h1>
-      <p>Say my wife asks me to the grocery store the floowing day when a I run errands to buy a rotisery chicken, can of whipped cream, bottled water and lemon icecream</p>
-      <p>Now the day before I review my to do lists for the next day. I need to get gas in the car, go to the grocery store and pick up clothes at the cleaners.</p>
-      <p>shopping mlists, errands</p>
-      <p>Shopping at lowes Aisle 52|Bay 11</p>
-    </div>
-    <div class="w3-third w3-container">
-      <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
-      <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
-    </div>
-  </div>
 
-  <div class="w3-row w3-padding-64">
-    <div class="w3-twothird w3-container">
-      <h1 class="w3-text-teal">Speeches</h1>
-      <p>Memory methods have been used since ancient times for speeches by orators. First if one is to give a speech they should be knowledgeablew about which they are speeking. The problem is having prompts about the individual paragraphs in the speech to enable presentation in an orderly manner without forgetting importnat paragraphs.</p>
+  <div class="w3-row  accordian">
+     <!-- <div class="w3-twothird w3-container"> -->
+    <Button class="hg-accBtn " onclick="AccToggle('speeches')" ><h2 class="w3-text-teal" >Speeches<span id="speeches_c" class="hg-NavLinkChevron  floating" ></span></h2></Button>
+    <!-- </div> -->
+    <div id="speeches" class="hg-accDivMain"> 
+      <div class="w3-twothird w3-container hg-accDivContent" >
+        <p>Memory methods have been used since ancient times for speeches by orators. First if one is to give a speech they should be knowledgeablew about which they are speeking. The problem is having prompts about the individual paragraphs in the speech to enable presentation in an orderly manner without forgetting importnat paragraphs.</p>
       <p></p>
       <P>I can testify when in medical training being able to give a rather lengthly presentation on a subject without refering to notes was a source of pride to me. At first you maybe be nervous that memory systems may not work under pressure (but they wiil) so take your notes with you but be susprised it you need to refer to them!</P>
       <p>Chapter 6</p>
-    </div>
-    <div class="w3-third w3-container">
-      <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
-      <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
-    </div>
+      </div>
+      <div class="w3-third w3-container">
+        <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
+        <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
+      </div>
+    </div> 
+  </div>
+
+ 
+<div class="w3-row  accordian">
+     <!-- <div class="w3-twothird w3-container"> -->
+    <Button class="hg-accBtn " onclick="AccToggle('names')" ><h2 class="w3-text-teal" >Names<span id="names_c" class="hg-NavLinkChevron  floating" ></span></h2></Button>
+    <!-- </div> -->
+    <div id="names" class="hg-accDivMain"> 
+      <div class="w3-twothird w3-container hg-accDivContent" >
+        <p>Intangible</p>
+        <p>There are many examples of intangible information in daily life that require substitute mental images such as personal names. If you meet a new acquintance named Jack who has a large nose as a distinguishing feature you might create a mental visual image of a car jack protruding from a nostril in his large nose to help you remember his name.</p>
+      </div>
+      <div class="w3-third w3-container">
+        <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
+        <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
+      </div>
+    </div> 
   </div>
 
 
-<div class="w3-row ">
-    <div id="test" class="w3-twothird w3-container">
-      <h1 class="w3-text-teal">Names</h1>
-      <p>Intangible</p>
-      <p>There are many examples of intangible information in daily life that require substitute mental images such as personal names. If you meet a new acquintance named Jack who has a large nose as a distinguishing feature you might create a mental visual image of a car jack protruding from a nostril in his large nose to help you remember his name.</p>
-    </div>
-    <div class="w3-third w3-container">
-      <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
-      <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
-    </div>
-  </div>
-
-  <div class="w3-row w3-padding-64">
-    <div class="w3-twothird w3-container">
-      <h1 class="w3-text-teal">Phone Numbers</h1>
-      <p>Songs</p>
+  <div class="w3-row  accordian">
+     <!-- <div class="w3-twothird w3-container"> -->
+    <Button class="hg-accBtn " onclick="AccToggle('phonenumbers')" ><h2 class="w3-text-teal" >Phone Numbers<span id="phonenumbers_c" class="hg-NavLinkChevron  floating" ></span></h2></Button>
+    <!-- </div> -->
+    <div id="phonenumbers" class="hg-accDivMain"> 
+      <div class="w3-twothird w3-container hg-accDivContent" >
+         <p>Songs</p>
       <p>Aisle and Bays 52/11</p>
       <p>Parking Places</p>
       <p>Room  Numbers</p>
       <p>Visual cards</p>
-    </div>
-    <div class="w3-third w3-container">
-      <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
-      <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
-    </div>
+      </div>
+      <div class="w3-third w3-container">
+        <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
+        <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
+      </div>
+    </div> 
   </div>
 
-<div class="w3-row ">
-    <div  class="w3-twothird w3-container">
-      <h1 class="w3-text-teal">Galatians 5:22-23</h1>
-      <p>After a Bible study I wished to remember the 9 fruits of the Spirit (love, joy, peace, patience, kindness, goodness, faithfulness, gentleness and self-control) for a daily personel prayer which was easily done in less than a minute using visual mnemonics and links.</p>
+  
+
+
+
+ <div class="w3-row  accordian">
+     <!-- <div class="w3-twothird w3-container"> -->
+    <Button class="hg-accBtn " onclick="AccToggle('galatians5')" ><h2 class="w3-text-teal" >Galatians 5:22-23<span id="galatians5_c" class="hg-NavLinkChevron  floating" ></span></h2></Button>
+    <!-- </div> -->
+    <div id="galatians5" class="hg-accDivMain"> 
+      <div class="w3-twothird w3-container hg-accDivContent" >
+         <p>After a Bible study I wished to remember the 9 fruits of the Spirit (love, joy, peace, patience, kindness, goodness, faithfulness, gentleness and self-control) for a daily personel prayer which was easily done in less than a minute using visual mnemonics and links.</p>
       <p>I first pictured a glacier (Galatians) and since this is my only subject from Galatians I memorized I did not have to memorize chapter and verse. On the glacier is a red heart (love) lying flat and a person I know named Joy (Joy) standing on the heart. In her hands are a dove (peace) and hanging from the dove's mouth is a rescue basket stretcher with a patient (patience) in it. The patient is holding hold to one side a long piece of firewood kindling (kindness) and balanced on the far end of the kindling is a pan of Bananas Foster (goodness). In the pan of Bananas Foster are two praying hands (faithfulness). Held in the praying hands are a lamb (gentleness) and riding the lamb is a cowboy (self-control).</p>
       <p>Of course I had to imbedded it stronger in my memory by repeating it several times the first day and now I just repeat it daily when I use it first thing in the morning. </p>
-    </div>
-    <div class="w3-third w3-container">
-      <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
-      <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
-    </div>
+      </div>
+      <div class="w3-third w3-container">
+        <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
+        <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
+      </div>
+    </div> 
   </div>
+ 
+ 
+ 
+ <!-- style="display: none;" -->
+ <!-- top, right, bottom , left  -->
+  <div class="w3-row  accordian">
+    <Button class="hg-accBtn " onclick="AccToggle('playingcards')" ><h2 class="w3-text-teal" >Playing Cards<span id="playingcards_c" class="hg-NavLinkChevron  floating" ></span></h2></Button>
+    <div id="playingcards" class="hg-accDivMain"> 
+      <div class="w3-twothird w3-container hg-accDivContent" >
+        <P>Like with numbers we need to associate an intangible object (playing card) with a tangible mental visual image. Research will show you there is more than one way but the following is what I have chosen. Each suite has a category such as clubs is athletes because many use a club of some type. Then a person that is well known to me is associated with each card of that suite such as Tiger Woods would be the king of clubs. I lkie golf and basketball so I will use athletes of those sports first. After I have learned all the cards really well I then can use the mental visual images in a variety of ways.</P>
+        <p>The suites are listed in alphabetical order.</p>
+        <button class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="ShowNumbers('divcards')">Show Cards</button>
+        <button class ="w3-btn w3-teal btn-showshow" style="border: 0px" onclick="ShowImages('divcards')">Show Image</button>       
+        <div id="divcards">
+           <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Clubs arnold gary ernie roy magic larry</b></p>
+            <button class="btn" onclick="toggleNumbers(this, 'Clubs Category', 'athletes')">Clubs Category</button>  
+            <button class="btn" onclick="toggleNumbers(this, 'Ace', 'piss')">Ace</button>  
+            <button class="btn" onclick="toggleNumbers(this, '2', 'piss')">2</button>  
+            <button class="btn" onclick="toggleNumbers(this, '3', 'pipe')">3</button> 
+            <button class="btn" onclick="toggleNumbers(this, '4', 'piss')">4</button>  
+            <button class="btn" onclick="toggleNumbers(this, '5', 'pipe')">5</button> 
+            <button class="btn" onclick="toggleNumbers(this, '6', 'piss')">6</button>  
+            <button class="btn" onclick="toggleNumbers(this, '7', 'pipe')">7</button> 
+            <button class="btn" onclick="toggleNumbers(this, '8', 'piss')">8</button>  
+            <button class="btn" onclick="toggleNumbers(this, '9', 'pipe')">9</button> 
+            <button class="btn" onclick="toggleNumbers(this, '10', 'piss')">10</button>  
+            <button class="btn" onclick="toggleNumbers(this, 'Jack of Clubs', 'Jack Nicklaus')">Jack of Clubs</button> 
+            <button class="btn" onclick="toggleNumbers(this, 'Queen of Clubs', 'Annika Sörenstam')">Queen of Clubs</button>  
+            <button class="btn" onclick="toggleNumbers(this, 'King of Clubs', 'Tiger Woods')">King of clubs</button>
+            <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Diamonds trump oprah elon</b></p>
+            <button class="btn" onclick="toggleNumbers(this, 'Diamonds Category', 'rich people')">Diamonds Category</button>  
+            <button class="btn" onclick="toggleNumbers(this, 'Ace', 'piss')">Ace</button>  
+            <button class="btn" onclick="toggleNumbers(this, '2', 'piss')">2</button>  
+            <button class="btn" onclick="toggleNumbers(this, '3', 'pipe')">3</button> 
+            <button class="btn" onclick="toggleNumbers(this, '4', 'piss')">4</button>  
+            <button class="btn" onclick="toggleNumbers(this, '5', 'pipe')">5</button> 
+            <button class="btn" onclick="toggleNumbers(this, '6', 'piss')">6</button>  
+            <button class="btn" onclick="toggleNumbers(this, '7', 'pipe')">7</button> 
+            <button class="btn" onclick="toggleNumbers(this, '8', 'piss')">8</button>  
+            <button class="btn" onclick="toggleNumbers(this, '9', 'pipe')">9</button> 
+            <button class="btn" onclick="toggleNumbers(this, '10', 'piss')">10</button>  
+            <button class="btn" onclick="toggleNumbers(this, 'Jack', 'pipe')">Jack</button> 
+            <button class="btn" onclick="toggleNumbers(this, 'Queen', 'piss')">Queen</button>  
+            <button class="btn" onclick="toggleNumbers(this, 'King', 'pipe')">King</button>
+         <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Hearts dot barbara deborah kim karen(1) denise annette jeff keith sisters</b></p>
+            <button class="btn" onclick="toggleNumbers(this, 'Hearts Category', 'people you love')">Hearts Category</button>  
+            <button class="btn" onclick="toggleNumbers(this, 'Ace', 'piss')">Ace</button>  
+            <button class="btn" onclick="toggleNumbers(this, '2', 'piss')">2</button>  
+            <button class="btn" onclick="toggleNumbers(this, '3', 'pipe')">3</button> 
+            <button class="btn" onclick="toggleNumbers(this, '4', 'piss')">4</button>  
+            <button class="btn" onclick="toggleNumbers(this, '5', 'pipe')">5</button> 
+            <button class="btn" onclick="toggleNumbers(this, '6', 'piss')">6</button>  
+            <button class="btn" onclick="toggleNumbers(this, '7', 'pipe')">7</button> 
+            <button class="btn" onclick="toggleNumbers(this, '8', 'piss')">8</button>  
+            <button class="btn" onclick="toggleNumbers(this, '9', 'pipe')">9</button> 
+            <button class="btn" onclick="toggleNumbers(this, '10', 'piss')">10</button>  
+            <button class="btn" onclick="toggleNumbers(this, 'Jack of Hearts', 'me')">Jack of Hearts</button> 
+            <button class="btn" onclick="toggleNumbers(this, 'Queen of Hearts', 'mom')">Queen of Hearts</button>  
+            <button class="btn" onclick="toggleNumbers(this, 'King of Hearts', 'dad')">King of Hearts</button>
+          <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Spades superman wonerwomen batman spiderman </b></p>
+            <button class="btn" onclick="toggleNumbers(this, 'Spades Category', 'heros')">Spades Category</button>  
+            <button class="btn" onclick="toggleNumbers(this, 'Ace', 'piss')">Ace</button>  
+            <button class="btn" onclick="toggleNumbers(this, '2', 'piss')">2</button>  
+            <button class="btn" onclick="toggleNumbers(this, '3', 'pipe')">3</button> 
+            <button class="btn" onclick="toggleNumbers(this, '4', 'piss')">4</button>  
+            <button class="btn" onclick="toggleNumbers(this, '5', 'pipe')">5</button> 
+            <button class="btn" onclick="toggleNumbers(this, '6', 'piss')">6</button>  
+            <button class="btn" onclick="toggleNumbers(this, '7', 'pipe')">7</button> 
+            <button class="btn" onclick="toggleNumbers(this, '8', 'piss')">8</button>  
+            <button class="btn" onclick="toggleNumbers(this, '9', 'pipe')">9</button> 
+            <button class="btn" onclick="toggleNumbers(this, '10', 'piss')">10</button>  
+            <button class="btn" onclick="toggleNumbers(this, 'Jack', 'pipe')">Jack</button> 
+            <button class="btn" onclick="toggleNumbers(this, 'Queen', 'piss')">Queen</button>  
+            <button class="btn" onclick="toggleNumbers(this, 'King', 'pipe')">King</button>
+          
+          
+        </div> 
+
+      </div>
+      <div class="w3-third w3-container">
+        <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
+        <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
+      </div>
+    </div> 
+  </div>
+
+
+
+
+
+
   
 <!-- END MAIN -->
 </div>

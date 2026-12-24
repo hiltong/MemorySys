@@ -120,6 +120,7 @@ function scrollFunction() {
     mybutton.style.display = "none";
   }
 }
+
 // When the user clicks on the button, scroll to the top of the document
 function topFunction() {
   document.body.scrollTop = 0;
@@ -128,6 +129,68 @@ function topFunction() {
 
 
 
+// SCROLL POSITIONS//////////////////////////////////////////////////////////////////////////////////////////////////////
+// Saves scroll position when leave page
+function SaveScrollPosition(bodyname) {
+  // alert("unload");
+  localStorage.setItem(bodyname +"Y", window.scrollY);
+}
 
 
+// ACCORDIAN///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function SetUpPage(bodyname) {
+  // alert("setup page");
+  // Setyp accordians open or closed
+  var accArray = document.getElementsByClassName("hg-accDivMain");
+  for (i = 0; i < accArray.length; i++) {
+    var accdiv = accArray[i];
+    var data = sessionStorage.getItem(accdiv.id);
+    // var chevronId = accdiv.id+1;
+    var chevronId = accdiv.id + "_c";
+    var chevron = document.getElementById(chevronId);
+    if (data == 'block') {
+      chevron.innerHTML = ARROWUP;
 
+      // chevron.className = ARROWUP;
+      accdiv.style.display = "block";
+    }
+    else {
+      chevron.innerHTML = ARROWDOWN;
+      accdiv.style.display = "none";
+    }
+  }
+
+    // Returns to previous scroll position
+    const scrollPosition = localStorage.getItem(bodyname + "Y");
+    if (scrollPosition) {
+    window.scrollTo(0, parseInt(scrollPosition));
+    }
+
+}
+
+
+const ARROWRIGHT = '&#10148;';
+const ARROWDOWN = "+";
+// const ARROWDOWN = `V`;
+const ARROWUP = '&#8722;';
+
+function AccToggle(btnName) {
+  // alert("AccToggle: " + btnName);
+  var chevronId = btnName + "_c";
+  var x = document.getElementById(btnName);
+  var chevron = document.getElementById(chevronId);
+
+  if (x.style.display == "block") {
+    chevron.innerHTML = ARROWDOWN;
+    // chevron.className = ARROWDOWN;
+    x.style.display = "none";
+    sessionStorage.setItem(btnName, 'none')
+  }
+  else {
+    chevron.innerHTML = ARROWUP;
+    // chevron.className = ARROWUP;
+    x.style.display = "block";
+    sessionStorage.setItem(btnName, 'block')
+  }
+  var data = sessionStorage.getItem(btnName);
+}

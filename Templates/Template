@@ -55,6 +55,8 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 <!-- Main content: shift it to the right by 250 pixels when the sidebar is visible -->
 <div class="w3-main" style="margin-left:250px">
 
+  <h1 class="w3-text-teal" >Title of this page</h1>
+
   <div class="w3-row w3-padding-64">
     <div class="w3-twothird w3-container">
       <h1 class="w3-text-teal">Heading</h1>
@@ -89,6 +91,22 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
       <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
       <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
     </div>
+  </div>
+
+
+  <div class="w3-row  accordian">
+     <!-- <div class="w3-twothird w3-container"> -->
+    <Button class="hg-accBtn " onclick="AccToggle('xxx')" ><h2 class="w3-text-teal" >XXXXXXXX<span id="xxx_c" class="hg-NavLinkChevron  floating" ></span></h2></Button>
+    <!-- </div> -->
+    <div id="xxx" class="hg-accDivMain"> 
+      <div class="w3-twothird w3-container hg-accDivContent" >
+        <p>xxx</p>
+      </div>
+      <div class="w3-third w3-container">
+        <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
+        <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
+      </div>
+    </div> 
   </div>
 
   

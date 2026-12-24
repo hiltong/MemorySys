@@ -24,75 +24,6 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 
 
 
-/* accordian btn show/hide */
-.hg-accBtn {
-  /* Top | right | bottom | left */
-  padding: 4px 16px 0px 4px;
-  margin: 0px 0px 0px 0px;
-  /*seperates accordians so can see shadow*/
-  white-space: normal;
-  /*lets words wrap in accordian button*/
-  text-align: left;
-  color: teal;
-  /* background: white; */
-  background-color: white;
-  /* background:#f0f0f0; */
-  display: block;
-  /* border:none; */
-  /* border-color: black; */
-  border-top-width: 0px;
-  border-bottom-width: 0px;
-  /* border-left: solid black 0.2px; */
-  /* border-left: solid white 0.2px; */
-  border-left: #f3f3f3   0.2px;;
-  border-right-width: 0px;
-  width: 100%;
-  font-size: 1.2em;
-  /* font-weight: bold; */
-  text-decoration: none;
-  cursor: pointer;
-  /* border-top: 1px solid#ccc ; */
- 
-}
-
-/* accordian btn show/hide span chevron */
-.hg-NavLinkChevron {
-  /* float: right; */
-  /* color: lightcoral; */
-  /* margin: 0px; */
-  /* font-size: 18px; */
-  float: left;
-  font-size: 30px;
-  /* vertical-align: middle;  */
-  /* margin: 0px;  */
-  color: teal;
-  margin-right: 6px;
-}
-
-/* accordian div class to show/hide */
-.hg-accDivMain {
-  display: none;
-  /* margin-top: -12px; */
-  margin-top: -10px;
-  margin-bottom: 16px;
-  /* color: darkslategray; */
-  /* border-radius: 5px;/ */
-  border-top-width: 0px;
-  border-bottom-width: 0px;
-  /* border-left: solid black 0.2px; */
-  border-right-width: 0px;
-  /* background: rgb(240, 252, 255); */
-  background: white;
-  /* background-color: #f3f3f3; */
-  /* background:lightgoldenrodyellow; */
-  /* background-image: linear-gradient(to bottom, lightgoldenrodyellow , white); */
-  padding-top: 1px;
-  padding-left: 6px;
-  padding-bottom: 0px;
-}
-
-
-
 
 
 </style>
@@ -130,22 +61,13 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 <!-- Main content: shift it to the right by 250 pixels when the sidebar is visible -->
 <div class="w3-main" style="margin-left:250px">
 
-   <!-- /* Top | right | bottom | left */    -->
-  <h1 class="w3-text-teal" style="padding: 0px 0px 0px 10px; margin: 64px 0px 0px 0px; background-color: white;">Title of this page</h1>
+  <h1 class="w3-text-teal" >Title of this page</h1>
 
-
-      
-  <div class="w3-row accordian" style="padding: 0px 0px 0px 0px; margin: 0px 0px 0px 0px;">
-
+  <div class="w3-row accordian" >
    
     <Button class="hg-accBtn" onclick="AccToggle('test')" ><h2 class="w3-text-teal" >Testing Accordian <span id="test_c" class="hg-NavLinkChevron  floating" ></span></h2></Button>
-
-    <!-- <Button class="hg-accBtn" onclick="AccToggle('test')"><h2 class="w3-text-teal" >Testing Accordian <span id="test_c" class="hg-NavLinkChevron" style="vertical-align: middle;"></span></h2></Button> -->
-
-     <!-- /* Top | right | bottom | left */ -->
-
-    <div id="test" class="hg-accDivMain" style="margin: 0px 0px 0px 0px;"> 
-      <div class="w3-twothird w3-container" style="background-color: #ebebeb; border-radius: 10px;">
+    <div id="test" class="hg-accDivMain" > 
+      <div class="w3-twothird w3-container hg-accDivContent">
         <!-- <h2 class="w3-text-teal">Testing Accordian</h2> -->
         <p>The following mental visual images of the Fish Baits algorithm that I used. Again remember your own images that first come to your mind for each piece of information are usually better.</p>     
         <p>Let's walk through the algorithm and practice.</p>
@@ -168,11 +90,9 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 <div class="w3-row  accordian">
      <!-- <div class="w3-twothird w3-container"> -->
     <Button class="hg-accBtn " onclick="AccToggle('test2')" ><h2 class="w3-text-teal" >Testing Ab Accordian With Very Long Title and Description<span id="test2_c" class="hg-NavLinkChevron  floating" ></span></h2></Button>
-      <!-- </div> -->
-
-
+    <!-- </div> -->
     <div id="test2" class="hg-accDivMain"> 
-      <div class="w3-twothird w3-container" style="background-color: #ebebeb; border-radius: 10px;">
+      <div class="w3-twothird w3-container hg-accDivContent" >
         <!-- <h2 class="w3-text-teal">Testing Accordian</h2> -->
         <p>The following mental visual images of the Fish Baits algorithm that I used. Again remember your own images that first come to your mind for each piece of information are usually better.</p>     
         <p>Let's walk through the algorithm and practice.</p>
@@ -276,70 +196,11 @@ function w3_close() {
 
 
 
-const ARROWRIGHT = '&#10148;';
-const ARROWDOWN = "+";
-// const ARROWDOWN = `V`;
-const ARROWUP = '&#8722;';
 
 
 
-function AccToggle(btnName) {
-  // alert("AccToggle: " + btnName);
-  var chevronId = btnName + "_c";
-  var x = document.getElementById(btnName);
-  var chevron = document.getElementById(chevronId);
-
-  if (x.style.display == "block") {
-    chevron.innerHTML = ARROWDOWN;
-    // chevron.className = ARROWDOWN;
-    x.style.display = "none";
-    sessionStorage.setItem(btnName, 'none')
-  }
-  else {
-    chevron.innerHTML = ARROWUP;
-    // chevron.className = ARROWUP;
-    x.style.display = "block";
-    sessionStorage.setItem(btnName, 'block')
-  }
-  var data = sessionStorage.getItem(btnName);
-}
 
 
-function SetUpPage(bodyname) {
-  // alert("setup page");
-  // Setyp accordians open or closed
-  var accArray = document.getElementsByClassName("hg-accDivMain");
-  for (i = 0; i < accArray.length; i++) {
-    var accdiv = accArray[i];
-    var data = sessionStorage.getItem(accdiv.id);
-    // var chevronId = accdiv.id+1;
-    var chevronId = accdiv.id + "_c";
-    var chevron = document.getElementById(chevronId);
-    if (data == 'block') {
-      chevron.innerHTML = ARROWUP;
-
-      // chevron.className = ARROWUP;
-      accdiv.style.display = "block";
-    }
-    else {
-      chevron.innerHTML = ARROWDOWN;
-      accdiv.style.display = "none";
-    }
-  }
-  
-  // Returns to previous scroll position
-  const scrollPosition = localStorage.getItem(bodyname + "Y");
-    if (scrollPosition) {
-    window.scrollTo(0, parseInt(scrollPosition));
-    }
-
-}
-
-// Saves scroll position when leave page
-function SaveScrollPosition(bodyname) {
-  // alert("unload");
-  localStorage.setItem(bodyname +"Y", window.scrollY);
-}
 
 
 // alert("end");
