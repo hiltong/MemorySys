@@ -26,7 +26,7 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 
 </style>
 </head>
-<body onload="SetUpPage(`moreuses`)" onbeforeunload="SaveScrollPosition(`moreuses`)">
+<body onload="OnLoadThisPage()" onbeforeunload="OnBeforeUnloadThisPage()">
   <!-- Scroll button -->
 <button onclick="topFunction()" id="scrollBtn" title="Go to top">Top</button>
 
@@ -233,18 +233,41 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
             <button class="btn" onclick="toggleNumbers(this, '2 of Spades', 'Nick Kury')">2 of Spades</button>  
             <button class="btn" onclick="toggleNumbers(this, '3 of Spades', 'Magneto')">3 of Spades</button> 
             <button class="btn" onclick="toggleNumbers(this, '4 of Spades', 'Rocket Racoon')">4 of Spades</button>  
-            <button class="btn" onclick="toggleNumbers(this, '5 of Spades', 'Loga')">5 of Spades</button> 
-            <button class="btn" onclick="toggleNumbers(this, '6 of Spades', 'Shazam')">6 of Spades/button>  
+            <button class="btn" onclick="toggleNumbers(this, '5 of Spades', 'Logan')">5 of Spades</button> 
+            <button class="btn" onclick="toggleNumbers(this, '6 of Spades', 'Shazam')">6 of Spades</button>  
             <button class="btn" onclick="toggleNumbers(this, '7 of Spades', 'Krypto')">7 of Spades</button> 
             <button class="btn" onclick="toggleNumbers(this, '8 of Spades', 'Flash')">8 of Spades</button>  
             <button class="btn" onclick="toggleNumbers(this, '9 of Spades', 'Peter Parker')">9 of Spades</button> 
             <button class="btn" onclick="toggleNumbers(this, '10 of Spades', 'Superman')">10 of Spades</button>  
             <button class="btn" onclick="toggleNumbers(this, 'Jack of Spades', 'Jack Sparrow')">Jack of Spades</button> 
             <button class="btn" onclick="toggleNumbers(this, 'Queen of Spades', 'Wonder Women')">Queen of Spades</button>  
-            <button class="btn" onclick="toggleNumbers(this, 'King of Spades', 'Aquaman')">King of Spades</button>
-          
-          
+            <button class="btn" onclick="toggleNumbers(this, 'King of Spades', 'Aquaman')">King of Spades</button>           
         </div> 
+        <hr  class="separator">
+        <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Recite Cards/Images</b></p>
+        <button id="play" class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="Play('divcards')" disabled>Play</button>
+        <button class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="ShowNumbers('divcards')" disabled>Pause</button>
+        <button class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="ShowNumbers('divcards')" disabled>Resume</button>
+        <button class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="ShowNumbers('divcards')" disabled>Stop</button>
+       
+      
+      <p style="font-size: 18px; margin: 10px 0px 0px 12px"></p>Select time between question and answer:</p>
+      <div id="OAmsDiv">
+        <input type="radio" id="500msQA" name="QAms" value="500">
+        <label for="500msQA">500ms</label>
+        <input type="radio" id="1000msQA" name="QAms" value="1000">
+        <label for="1000msQA">1000ms</label>        
+        <input type="radio" id="2000msQA" name="QAms" value="2000">
+        <label for="2000msQA">2000ms</label>
+        <input type="radio" id="3000msQA" name="QAms" value="3000">
+        <label for="3000msQA">3000ms</label>
+        <input type="radio" id="4000msQA" name="QAms" value="4000">
+        <label for="4000msQA">4000ms</label>
+      </div>
+       
+      
+ <br>
+ <br>
 
       </div>
       <div class="w3-third w3-container">
@@ -265,7 +288,7 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 
 
 <script>
-// Get the Sidebar
+// Get the Sidebar///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 var mySidebar = document.getElementById("mySidebar");
 
 // Get the DIV with overlay effect
@@ -282,15 +305,125 @@ function w3_open() {
   }
 }
 
-// Close the sidebar with the close button
+// Close the sidebar with the close button////////////////////////////////////////////////////////////////////////////////////////////////////////
 function w3_close() {
   mySidebar.style.display = "none";
   overlayBg.style.display = "none";
 }
 
 
+  
+
+// OnLoadThisPage////////////////////////////////////////////////////////////////////////
+function OnLoadThisPage(){
+SetUpPage(`moreuses`);
+
+var gotit = localStorage.getItem("QAms");
+if (gotit == 500)
+{
+//  alert("500ms  " + s500ms);
+ document.getElementById('500msQA').checked =true;
+ QAmsValue = 500;
+}
+else if (gotit == 1000)
+{
+  document.getElementById('1000msQA').checked =true;
+  QAmsValue = 1000;
+}
+else if (localStorage.getItem("QAms") == 2000)
+{
+  document.getElementById('2000msQA').checked =true;
+  QAmsValue = 2000;
+}
+else if (localStorage.getItem("QAms") == 3000)
+{
+  document.getElementById('3000msQA').checked =true;
+  QAmsValue = 3000;
+}
+else if (localStorage.getItem("QAms") == 4000){
+  document.getElementById('4000msQA').checked =true;
+  QAmsValue = 4000;
+}
+
+}
+
+// OnBeforeUnloadThisPage///////////////////////////////////////////////////////////////////////////////////////////////////
+function OnBeforeUnloadThisPage(){
+SaveScrollPosition(`moreuses`);
+if (document.getElementById('500msQA').checked) {
+  localStorage.setItem("QAms", 500);
+}
+else if (document.getElementById('1000msQA').checked) {
+  localStorage.setItem("QAms", 1000);
+}
+else if (document.getElementById('2000msQA').checked) {
+  localStorage.setItem("QAms", 2000);
+}
+else if (document.getElementById('3000msQA').checked) {
+  localStorage.setItem("QAms", 3000);
+}
+else if (document.getElementById('4000msQA').checked) {
+  localStorage.setItem("QAms", 4000);
+}
+
+}
 
 
+// Test to speech//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const cardArray = [
+  "Ace of Spades",
+  "Tiger Woods",
+  "Ace of Diamonds",
+  "Taylor Swift",
+  "Ace of Hearts",
+  "Zendaya",
+  "Ace of Spades",
+  "Thor",
+]; 
+
+// rediobutton change event//////////////////////////////////////////////////////
+var QAmsValue;
+const QAmscontainer = document.getElementById('OAmsDiv');
+QAmscontainer.addEventListener('change', (event) => {
+  // We need to make sure the change came from one of our shipping radio buttons
+  if (event.target.name === 'QAms') {
+    // const selectedQAmsValue = event.target.value;
+    // alert(selectedQAmsValue);
+    QAmsValue = event.target.value;
+    // alert(QAmsValue);
+  }
+});
+
+// Sets up button s if speechSynthesis supported
+const synth = window.speechSynthesis;
+if ('speechSynthesis' in window) {
+    synth.cancel();
+    // alert("reload");
+    document.getElementById("play").disabled = false;
+    if (synth.speaking) { /* stop narration */
+        /* for safari */
+        // alert("reload2");
+        synth.cancel();
+    }
+    // alert("reload3");
+} else {
+  // alert("reload4");
+    document.getElementById("speak").disabled = true;
+    alert("Text to sppech not supported on this browser");
+}
+
+
+
+// Called from play button
+function Play(){
+alert("play1");
+ alert(QAmsValue);
+}
+
+
+
+
+// alert("end");
 </script>
 
 </body>

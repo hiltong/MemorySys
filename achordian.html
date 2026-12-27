@@ -112,58 +112,14 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 
 
 
+                <button id="speak" onclick="speak()" style="display: block; margin-top: 12px;" disabled>Speak</button>
+                <button id="pause" onclick="pause()" style="display: block; margin-top: 12px;" disabled>Pause</button>
+                <button id="resume" onclick="resume()" style="display: block; margin-top: 12px;"disabled>Resume</button>
+                <button id="stop" onclick="stop()" style="display: block; margin-top: 12px;"disabled>Stop</button>
 
+                <button id="speakwithpause2" onclick="runit()" style="display: block; margin-top: 12px;">Speak With Pause</button>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <div class="w3-row w3-padding-64">
-    <div class="w3-twothird w3-container">
-      <h2 class="w3-text-teal">Heading</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum
-        dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-    </div>
-    <div class="w3-third w3-container">
-      <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
-      <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
-    </div>
-  </div>
-
-  <div class="w3-row">
-    <div class="w3-twothird w3-container">
-      <h2 class="w3-text-teal">Heading</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum
-        dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-    </div>
-    <div class="w3-third w3-container">
-      <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
-      <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
-    </div>
-  </div>
-
-  <div class="w3-row w3-padding-64">
-    <div class="w3-twothird w3-container">
-      <h2 class="w3-text-teal">Heading</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum
-        dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-    </div>
-    <div class="w3-third w3-container">
-      <p class="w3-border w3-padding-large w3-padding-32 w3-center">AD</p>
-      <p class="w3-border w3-padding-large w3-padding-64 w3-center">AD</p>
-    </div>
-  </div>
-
+               <button id="speakwithpause2" onclick="findinarray()" style="display: block; margin-top: 12px;">Find in Array</button>
   
 <!-- END MAIN -->
 </div>
@@ -194,6 +150,88 @@ function w3_close() {
 
 
 
+// alert("end 1");
+
+
+//---------------------------------------------SPEECH TO TEXT
+
+
+// const speakButton;
+const synth = window.speechSynthesis;
+// const cardsimagetext = "cards. How about we say this now about cards ? This is quite a long sentence to say.";
+
+const cardsimagetext = ["Ace of Spades ... Tiger Woods", "... Ace of Hearts! .! .! .!  Zendaya"];
+
+if ('speechSynthesis' in window) {
+    synth.cancel();
+    // alert("reload");
+    document.getElementById("speak").disabled = false;
+    if (synth.speaking) { /* stop narration */
+        /* for safari */
+        // alert("reload2");
+        synth.cancel();
+
+    }
+    // alert("reload3");
+} else {
+  // alert("reload4");
+    document.getElementById("speak").disabled = true;
+    alert("Text to sppech not supported on this browser");
+}
+
+
+function speak() {
+    // alert("talk3");
+    document.getElementById("speak").disabled = true;
+    document.getElementById("pause").disabled = false;
+    document.getElementById("resume").disabled = true;
+    document.getElementById("stop").disabled = false;
+    // const synth = window.speechSynthesis;
+    const utterThis = new SpeechSynthesisUtterance(cardsimagetext);
+    utterThis.rate = 0.75; // 0.1 to 10
+    // var utterThis = new SpeechSynthesisUtterance("How about we say this now? This is quite a long sentence to say.");
+    synth.resume();    //https://stackoverflow.com/questions/58953882/resuming-a-paused-speech-using-speechsynthesis-resume-on-chrome-android-doesn
+    synth.speak(utterThis);
+
+    utterThis.onend = function () {
+        document.getElementById("speak").disabled = false;
+        document.getElementById("pause").disabled = true;
+        document.getElementById("stop").disabled = true;
+        document.getElementById("resume").disabled = true;
+    }
+}
+
+
+function pause() {
+    if (synth.speaking && !synth.paused) {
+        synth.pause();
+        document.getElementById("pause").disabled = true;
+        document.getElementById("resume").disabled = false;
+        document.getElementById("stop").disabled = false;
+    }
+    // synth.pause(); 
+    //   alert("pause");
+}
+
+
+function resume() {
+    synth.resume();
+    document.getElementById("pause").disabled = false;
+    document.getElementById("resume").disabled = true;
+    document.getElementById("stop").disabled = false;
+}
+
+function stop() {
+    if (synth.speaking) {
+        /* for safari */
+        // flag = false; https://www.alebalweb-blog.com/85-text-to-speech-player-with-buttons-play-pause-stop-and-voice-choice.html
+        synth.cancel();
+        document.getElementById("pause").disabled = true;
+        document.getElementById("resume").disabled = true;
+        document.getElementById("stop").disabled = true;
+        document.getElementById("speak").disabled = false;
+    }
+}
 
 
 
@@ -203,7 +241,94 @@ function w3_close() {
 
 
 
-// alert("end");
+
+
+
+const cardArray = [
+  "Ace of Spades",
+  "Tiger Woods",
+  "Ace of Hearts",
+  "Zendaya",
+]; 
+
+
+const pausebetweenQA =100;
+const pausebetweenQQ =100;
+function runit() {
+  // alert("runit");
+  // alert(cards["Ace_of_Spades"].age);
+  speakWithPause(cardArray, pausebetweenQA, pausebetweenQQ);
+}
+
+
+
+function speakWithPause(sentences, pauseQA, pauseQQ) {
+  // alert("jjjj");
+  let index = 0;
+
+  function speakNext() {
+    // if (index >= sentences.length) return;
+     if (index >= sentences.length){
+        // alert("done");
+        return;
+     } 
+
+    const utter = new SpeechSynthesisUtterance(sentences[index]);
+    speechSynthesis.speak(utter);
+
+    utter.onend = () => {
+      if (index % 2 === 1) {
+        // alert("Odd index");
+        setTimeout(speakNext, pauseQQ); // pause between sentences
+        } else {
+        // alert("Even index");
+        setTimeout(speakNext, pauseQA); // pause between sentences
+      }
+      // setTimeout(speakNext, pause); // pause between sentences
+      index++;
+      
+    };
+  }
+ speakNext();
+
+}
+
+
+
+
+
+
+
+// {card:'', image:''},
+const cardsArray = [
+  {card:'Ace of Spades', image:'Tiger Woods'},
+  {card:'Ace of Hearts', image:'Zendaya'},
+];
+
+function findinarray(){
+  alert("find");
+ const card = cardsArray.find(p => p.card === 'Ace of Spades');
+ alert(card.image);
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+alert("end 2");
 
 </script>
 
