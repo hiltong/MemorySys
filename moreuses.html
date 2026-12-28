@@ -269,7 +269,7 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
         <label for="imagefirst">Image first</label>   
       </div>
        
-     
+     <button onclick="split()">Split</button>
  <br>
  <br>
 
@@ -349,7 +349,7 @@ else{
   QAmsValue = 1000;
 }
 var anothergotit = localStorage.getItem("whatsfirst");
-alert(anothergotit);
+// alert(anothergotit);
 
 if (anothergotit == "card"){
 document.getElementById('cardfirst').checked =true;
@@ -449,6 +449,24 @@ whatsfirstcontainer.addEventListener('change', (event) => {
 const cardArray = [
   "Ace of Clubs",
   "Tiger Woods",
+  "2 of Clubs",
+  "Nick Faldo",
+  "3 of Clubs",
+  "Magic",
+  "4 of Clubs",
+  "Rory",
+  "5 of Clubs",
+  "Larry Bird",
+  "6 of Clubs",
+  "Shaq",
+  "7 of Clubs",
+  "Kareem",
+  "8 of Clubs",
+  "Freddy Couples",
+  "9 of Clubs",
+  "Payne Stewart",
+  "10 of Clubs",
+  "Scottie Sheffler",
   "Jack of Clubs",
   "Jack Nicklaus",
   "Queen of Clubs",
@@ -458,6 +476,24 @@ const cardArray = [
  
   "Ace of Diamonds",
   "Taylor Swift",
+  "2 of Diamonds",
+  "Neil Diamond",
+  "3 ofDiamonds",
+  "Michael Jackson",
+  "4 of Diamonds",
+  "Rod Stewart",
+  "5 of Diamonds",
+  "Lady Gaga",
+  "6 of Diamonds",
+  "Shania Twain",
+  "7 of Diamonds",
+  "Kenny Rogers",
+  "8 of Diamonds",
+  "Frank Sinatra",
+  "9 of Diamonds",
+  "Prince",
+  "10 of Diamonds",
+  "Stevie Wonder",
   "Jack of Diamonds",
   "Jack White",
   "Queen of Diamonds",
@@ -467,6 +503,24 @@ const cardArray = [
   
   "Ace of Hearts",
   "Deborah",
+  "2 of Hearts",
+  "Annette",
+  "3 of Hearts",
+  "Marilyn Monroe",
+  "4 of Hearts",
+  "Raquel Welch",
+  "5 of Hearts",
+  "Ellen",
+  "6 of Hearts",
+  "Sharon W",
+  "7 of Hearts",
+  "Kim",
+   "8 of Hearts",
+  "Farah Fawcett",
+  "9 of Hearts",
+  "Pamela Anderson",
+  "10 of Hearts",
+  "Sandy",
   "Jack of Hearts",
   "Jacqueline Bisset",
   "Queen of Hearts",
@@ -476,6 +530,24 @@ const cardArray = [
 
   "Ace of Spades",
   "Thor",
+  "2 of Spades",
+  "Nick Fury",
+  "3 of Spades",
+  "Magneto",
+  "4 of Spades",
+  "Rocket Racoon",
+  "5 of Spades",
+  "Logan",
+  "6 of Spades",
+  "Shazam",
+  "7 of Spades",
+  "Krypto",
+   "8 of Spades",
+  "Flash",
+  "9 of Spades",
+  "Peter Parker",
+  "10 of Spades",
+  "Superman",
   "Jack of Spades",
   "Jack Sparrow",
   "Queen of Spades",
@@ -519,8 +591,8 @@ function runit() {
   document.getElementById("cardfirst").disabled=true;
   document.getElementById("imagefirst").disabled=true;
   if (whatsfirstValue == "image"){
-    const reversed = cardArray.reverse();
-   speakWithPause(reversed, QAmsValue, QQmsValue);
+    const reversed = [...cardArray].reverse();
+    speakWithPause(reversed, QAmsValue, QQmsValue);
   }
   else{
   speakWithPause(cardArray, QAmsValue, QQmsValue);
@@ -621,7 +693,19 @@ function stop() {
 }
 
 
-// alert("end");
+function  split(){
+  const sentence = "Ace of Clubs|Tiger Woods";
+  const parts = sentence.split('|');
+  alert(parts[0]);
+}
+function runit2() {}
+
+
+
+
+
+
+ alert("end");
 </script>
 
 </body>
