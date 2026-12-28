@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" >
 <head>
 <title>CPR</title>
 <meta charset="UTF-8">
@@ -196,7 +196,7 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
             <button class="btn" onclick="toggleNumbers(this, '10 of Clubs', 'Scottie Sheffler')">10 of Clubs</button>  
             <button class="btn" onclick="toggleNumbers(this, 'Jack of Clubs', 'Jack Nicklaus')">Jack of Clubs</button> 
             <button class="btn" onclick="toggleNumbers(this, 'Queen of Clubs', 'Annika Sörenstam')">Queen of Clubs</button>  
-            <button class="btn" onclick="toggleNumbers(this, 'King of Clubs', 'Arnold Palmer')">King of clubs</button>
+            <button class="btn" onclick="toggleNumbers(this, 'King of Clubs', 'Arnold Palmer')">King of Clubs</button>  
             <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Diamonds</b></p>
             <button class="btn" onclick="toggleNumbers(this, 'Diamonds Category', 'Singers')">Diamonds Category</button>  
             <button class="btn" onclick="toggleNumbers(this, 'Ace of Diamonds', 'Taylor Swift')">Ace of Diamonds</button>  
@@ -214,19 +214,19 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
             <button class="btn" onclick="toggleNumbers(this, 'King of Diamonds', 'Elvis')">King of Diamonds</button>
          <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Hearts </b></p>
             <button class="btn" onclick="toggleNumbers(this, 'Hearts Category', 'Actresses')">Hearts Category</button>  
-            <button class="btn" onclick="toggleNumbers(this, 'Ace of Hearts', 'Talia Shire')">Ace of Hearts</button>  
-            <button class="btn" onclick="toggleNumbers(this, '2 of Hearts', 'Nicole Kidman')">2 of Hearts</button>  
-            <button class="btn" onclick="toggleNumbers(this, '3 of Hearts', 'Marilyn Monroe')">3 of Hearts</button> 
+            <button class="btn" onclick="toggleNumbers(this, 'Ace of Hearts', 'Deborah')">Ace of Hearts</button>  
+            <button class="btn" onclick="toggleNumbers(this, '2 of Hearts', 'Annette')">2 of Hearts</button>  
+            <button class="btn" onclick="toggleNumbers(this, '3 of Hearts', 'Margo Robbie')">3 of Hearts</button> 
             <button class="btn" onclick="toggleNumbers(this, '4 of Hearts', 'Rachel Welch')">4 of Hearts</button>  
-            <button class="btn" onclick="toggleNumbers(this, '5 of Hearts', 'Lucy Liu')">5 of Hearts</button> 
-            <button class="btn" onclick="toggleNumbers(this, '6 of Hearts', 'Sharon Stone')">6 of Hearts</button>  
-            <button class="btn" onclick="toggleNumbers(this, '7 of Hearts', 'Kate Winslet')">7 of Hearts</button> 
+            <button class="btn" onclick="toggleNumbers(this, '5 of Hearts', 'Ellen')">5 of Hearts</button> 
+            <button class="btn" onclick="toggleNumbers(this, '6 of Hearts', 'Sharon W')">6 of Hearts</button>  
+            <button class="btn" onclick="toggleNumbers(this, '7 of Hearts', 'Karen')">7 of Hearts</button> 
             <button class="btn" onclick="toggleNumbers(this, '8 of Hearts', 'Farrah Fawcett')">8 of Hearts</button>  
             <button class="btn" onclick="toggleNumbers(this, '9 of Hearts', 'Pamela Anderson')">9 of Hearts</button> 
-            <button class="btn" onclick="toggleNumbers(this, '10 of Hearts', 'Scarlett Johansson')">10 of Hearts</button>  
+            <button class="btn" onclick="toggleNumbers(this, '10 of Hearts', 'Sandy')">10 of Hearts</button>  
             <button class="btn" onclick="toggleNumbers(this, 'Jack of Hearts', 'Jacqueline Bisset')">Jack of Hearts</button> 
-            <button class="btn" onclick="toggleNumbers(this, 'Queen of Hearts', 'Margo Robbie')">Queen of Hearts</button>  
-            <button class="btn" onclick="toggleNumbers(this, 'King of Hearts', 'Zendaya')">King of Hearts</button>
+            <button class="btn" onclick="toggleNumbers(this, 'Queen of Hearts', 'Denise')">Queen of Hearts</button>  
+            <button class="btn" onclick="toggleNumbers(this, 'King of Hearts', 'Barbara')">King of Hearts</button>
           <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Spades</b></p>
             <button class="btn" onclick="toggleNumbers(this, 'Spades Category', 'Super Heros')">Spades Category</button>  
             <button class="btn" onclick="toggleNumbers(this, 'Ace of Spades', 'Thor')">Ace of Spades</button>  
@@ -265,7 +265,7 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
         <label for="4000msQA">4000ms</label>
       </div>
        
-      
+     
  <br>
  <br>
 
@@ -319,28 +319,24 @@ function OnLoadThisPage(){
 SetUpPage(`moreuses`);
 
 var gotit = localStorage.getItem("QAms");
-if (gotit == 500)
-{
+if (gotit == 500){
 //  alert("500ms  " + s500ms);
  document.getElementById('500msQA').checked =true;
  QAmsValue = 500;
 }
-else if (gotit == 1000)
-{
+else if (gotit == 1000){
   document.getElementById('1000msQA').checked =true;
   QAmsValue = 1000;
 }
-else if (localStorage.getItem("QAms") == 2000)
-{
+else if (gotit == 2000){
   document.getElementById('2000msQA').checked =true;
   QAmsValue = 2000;
 }
-else if (localStorage.getItem("QAms") == 3000)
-{
+else if (gotit == 3000){
   document.getElementById('3000msQA').checked =true;
   QAmsValue = 3000;
 }
-else if (localStorage.getItem("QAms") == 4000){
+else if (gotit == 4000){
   document.getElementById('4000msQA').checked =true;
   QAmsValue = 4000;
 }
@@ -349,6 +345,7 @@ else if (localStorage.getItem("QAms") == 4000){
 
 // OnBeforeUnloadThisPage///////////////////////////////////////////////////////////////////////////////////////////////////
 function OnBeforeUnloadThisPage(){
+  alert("beforeunload");
 SaveScrollPosition(`moreuses`);
 if (document.getElementById('500msQA').checked) {
   localStorage.setItem("QAms", 500);
@@ -365,8 +362,39 @@ else if (document.getElementById('3000msQA').checked) {
 else if (document.getElementById('4000msQA').checked) {
   localStorage.setItem("QAms", 4000);
 }
-
 }
+
+/* // OnPageHideThisPage////////////////////////////////////////////////////////////////////////////////////////////////////////////
+function OnPageHideThisPage(){
+   alert("PageHide");
+SaveScrollPosition(`moreuses`);
+if (document.getElementById('500msQA').checked) {
+  localStorage.setItem("QAms", 500);
+}
+else if (document.getElementById('1000msQA').checked) {
+  localStorage.setItem("QAms", 1000);
+}
+else if (document.getElementById('2000msQA').checked) {
+  localStorage.setItem("QAms", 2000);
+}
+else if (document.getElementById('3000msQA').checked) {
+  localStorage.setItem("QAms", 3000);
+}
+else if (document.getElementById('4000msQA').checked) {
+  localStorage.setItem("QAms", 4000);
+}
+} */
+
+// if tab away????
+window.addEventListener('pagehide', (event) => {
+  // Check if the page is being cached (bfcache)
+  if (event.persisted) {
+    alert('Page is entering bfcache.');
+  } else {
+    alert('Page is being unloaded.');
+    // Send final data here using Beacon API
+  }
+});
 
 
 // Test to speech//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -391,8 +419,36 @@ QAmscontainer.addEventListener('change', (event) => {
     // alert(selectedQAmsValue);
     QAmsValue = event.target.value;
     // alert(QAmsValue);
+    if (QAmsValue == 500) {
+        // alert(QAmsValue);
+        localStorage.setItem("QAms", QAmsValue);
+    }
+    else if (QAmsValue == 1000){
+        // alert(QAmsValue);
+         localStorage.setItem("QAms", QAmsValue);
+    }
+    else if (QAmsValue == 2000){
+        // alert(QAmsValue);
+         localStorage.setItem("QAms", QAmsValue);
+    }
+    else if (QAmsValue == 3000){
+        // alert(QAmsValue);
+         localStorage.setItem("QAms", QAmsValue);
+    }
+    else if (QAmsValue == 4000){
+          // alert(QAmsValue);
+           localStorage.setItem("QAms", QAmsValue);
+    }
   }
+ 
 });
+
+
+
+
+
+
+
 
 // Sets up button s if speechSynthesis supported
 const synth = window.speechSynthesis;
@@ -417,7 +473,7 @@ if ('speechSynthesis' in window) {
 // Called from play button
 function Play(){
 alert("play1");
- alert(QAmsValue);
+alert(QAmsValue);
 }
 
 
