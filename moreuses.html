@@ -26,7 +26,8 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
 
 </style>
 </head>
-<body onload="OnLoadThisPage()" onbeforeunload="OnBeforeUnloadThisPage()">
+<!-- onload & onbefore unload different since have to adjust radiobuttons -->
+<body id="moreuses" onload="OnLoadThisPage()" onbeforeunload="SaveScrollPosition(`moreuses`)">
   <!-- Scroll button -->
 <button onclick="topFunction()" id="scrollBtn" title="Go to top">Top</button>
 
@@ -182,8 +183,7 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
         <button class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="ShowNumbers('divcards')">Show Cards</button>
         <button class ="w3-btn w3-teal btn-showshow" style="border: 0px" onclick="ShowImages('divcards')">Show Image</button>       
         <div id="divcards">
-           <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Clubs</b></p>
-            <button class="btn" onclick="toggleNumbers(this, 'Clubs Category', 'Golfers  & Basketball Players')">Clubs Category</button>  
+           <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Clubs</b> (Golfers  & Basketball Players)</p>
             <button class="btn" onclick="toggleNumbers(this, 'Ace of Clubs', 'Tiger Woods')">Ace of Clubs</button>  
             <button class="btn" onclick="toggleNumbers(this, '2 of Clubs', 'Nick Faldo')">2 of Clubs</button>  
             <button class="btn" onclick="toggleNumbers(this, '3 of Clubs', 'Magic Johnson')">3 of Clubs</button> 
@@ -197,8 +197,7 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
             <button class="btn" onclick="toggleNumbers(this, 'Jack of Clubs', 'Jack Nicklaus')">Jack of Clubs</button> 
             <button class="btn" onclick="toggleNumbers(this, 'Queen of Clubs', 'Annika Sörenstam')">Queen of Clubs</button>  
             <button class="btn" onclick="toggleNumbers(this, 'King of Clubs', 'Arnold Palmer')">King of Clubs</button>  
-            <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Diamonds</b></p>
-            <button class="btn" onclick="toggleNumbers(this, 'Diamonds Category', 'Singers')">Diamonds Category</button>  
+            <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Diamonds</b> (Singers)</p>
             <button class="btn" onclick="toggleNumbers(this, 'Ace of Diamonds', 'Taylor Swift')">Ace of Diamonds</button>  
             <button class="btn" onclick="toggleNumbers(this, '2 of Diamonds', 'Neil Diamond')">2 of Diamonds</button>  
             <button class="btn" onclick="toggleNumbers(this, '3 of Diamonds', 'Michael Jackson')">3 of Diamonds</button> 
@@ -212,23 +211,21 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
             <button class="btn" onclick="toggleNumbers(this, 'Jack of Diamonds', 'Jack White')">Jack of Diamonds</button> 
             <button class="btn" onclick="toggleNumbers(this, 'Queen of Diamonds', 'Tina Turner')">Queen of Diamonds</button>  
             <button class="btn" onclick="toggleNumbers(this, 'King of Diamonds', 'Elvis')">King of Diamonds</button>
-         <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Hearts </b></p>
-            <button class="btn" onclick="toggleNumbers(this, 'Hearts Category', 'Actresses')">Hearts Category</button>  
+         <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Hearts</b> (Ladies)</p>
             <button class="btn" onclick="toggleNumbers(this, 'Ace of Hearts', 'Deborah')">Ace of Hearts</button>  
             <button class="btn" onclick="toggleNumbers(this, '2 of Hearts', 'Annette')">2 of Hearts</button>  
-            <button class="btn" onclick="toggleNumbers(this, '3 of Hearts', 'Margo Robbie')">3 of Hearts</button> 
+            <button class="btn" onclick="toggleNumbers(this, '3 of Hearts', 'Marilyn Monroe')">3 of Hearts</button> 
             <button class="btn" onclick="toggleNumbers(this, '4 of Hearts', 'Rachel Welch')">4 of Hearts</button>  
             <button class="btn" onclick="toggleNumbers(this, '5 of Hearts', 'Ellen')">5 of Hearts</button> 
             <button class="btn" onclick="toggleNumbers(this, '6 of Hearts', 'Sharon W')">6 of Hearts</button>  
-            <button class="btn" onclick="toggleNumbers(this, '7 of Hearts', 'Karen')">7 of Hearts</button> 
+            <button class="btn" onclick="toggleNumbers(this, '7 of Hearts', 'Kim')">7 of Hearts</button> 
             <button class="btn" onclick="toggleNumbers(this, '8 of Hearts', 'Farrah Fawcett')">8 of Hearts</button>  
             <button class="btn" onclick="toggleNumbers(this, '9 of Hearts', 'Pamela Anderson')">9 of Hearts</button> 
             <button class="btn" onclick="toggleNumbers(this, '10 of Hearts', 'Sandy')">10 of Hearts</button>  
             <button class="btn" onclick="toggleNumbers(this, 'Jack of Hearts', 'Jacqueline Bisset')">Jack of Hearts</button> 
             <button class="btn" onclick="toggleNumbers(this, 'Queen of Hearts', 'Denise')">Queen of Hearts</button>  
             <button class="btn" onclick="toggleNumbers(this, 'King of Hearts', 'Barbara')">King of Hearts</button>
-          <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Spades</b></p>
-            <button class="btn" onclick="toggleNumbers(this, 'Spades Category', 'Super Heros')">Spades Category</button>  
+          <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Spades</b> (Super Heros)</p>
             <button class="btn" onclick="toggleNumbers(this, 'Ace of Spades', 'Thor')">Ace of Spades</button>  
             <button class="btn" onclick="toggleNumbers(this, '2 of Spades', 'Nick Kury')">2 of Spades</button>  
             <button class="btn" onclick="toggleNumbers(this, '3 of Spades', 'Magneto')">3 of Spades</button> 
@@ -245,17 +242,17 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
         </div> 
         <hr  class="separator">
         <p style="font-size: 18px; margin: 10px 0px 0px 12px"><b>Recite Cards/Images</b></p>
-        <button id="play" class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="Play('divcards')" disabled>Play</button>
-        <button class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="ShowNumbers('divcards')" disabled>Pause</button>
-        <button class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="ShowNumbers('divcards')" disabled>Resume</button>
-        <button class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="ShowNumbers('divcards')" disabled>Stop</button>
+        <button id="speak" class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="runit()" disabled>Play</button>
+        <button id="pause" class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="pause()" disabled>Pause</button>
+        <button id="resume" class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="resume()" disabled>Resume</button>
+        <button id="stop" class ="w3-btn w3-teal btn-showshow" style="border: 0px"  onclick="stop()" disabled>Stop</button>
        
       
       <p style="font-size: 18px; margin: 10px 0px 0px 12px"></p>Select time between question and answer:</p>
-      <div id="OAmsDiv">
+      <div id="OAmsDiv" >
         <input type="radio" id="500msQA" name="QAms" value="500">
         <label for="500msQA">500ms</label>
-        <input type="radio" id="1000msQA" name="QAms" value="1000">
+        <input type="radio" id="1000msQA" name="QAms" value="1000" >
         <label for="1000msQA">1000ms</label>        
         <input type="radio" id="2000msQA" name="QAms" value="2000">
         <label for="2000msQA">2000ms</label>
@@ -263,6 +260,13 @@ html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif;}
         <label for="3000msQA">3000ms</label>
         <input type="radio" id="4000msQA" name="QAms" value="4000">
         <label for="4000msQA">4000ms</label>
+      </div>
+      <p style="font-size: 18px; margin: 10px 0px 0px 12px"></p>Select card or image called first:</p>
+      <div id="whatsfirstDiv">
+        <input type="radio" id="cardfirst" name="whatsfirst" value="card">
+        <label for="cardfirst">Card first</label>
+        <input type="radio" id="imagefirst" name="whatsfirst" value="image" >
+        <label for="imagefirst">Image first</label>   
       </div>
        
      
@@ -340,13 +344,32 @@ else if (gotit == 4000){
   document.getElementById('4000msQA').checked =true;
   QAmsValue = 4000;
 }
+else{
+  document.getElementById('1000msQA').checked =true;
+  QAmsValue = 1000;
+}
+var anothergotit = localStorage.getItem("whatsfirst");
+alert(anothergotit);
+
+if (anothergotit == "card"){
+document.getElementById('cardfirst').checked =true;
+ whatsfirstValue="card";
+}
+else if (anothergotit == "image"){
+  document.getElementById('imagefirst').checked =true;
+  whatsfirstValue="image";
+} 
+else{
+  document.getElementById('cardfirst').checked =true;
+  whatsfirstValue="card";
+}
 
 }
 
 // OnBeforeUnloadThisPage///////////////////////////////////////////////////////////////////////////////////////////////////
 function OnBeforeUnloadThisPage(){
-  alert("beforeunload");
-SaveScrollPosition(`moreuses`);
+// alert("beforeunload");
+/* SaveScrollPosition(`moreuses`);
 if (document.getElementById('500msQA').checked) {
   localStorage.setItem("QAms", 500);
 }
@@ -361,55 +384,13 @@ else if (document.getElementById('3000msQA').checked) {
 }
 else if (document.getElementById('4000msQA').checked) {
   localStorage.setItem("QAms", 4000);
-}
-}
-
-/* // OnPageHideThisPage////////////////////////////////////////////////////////////////////////////////////////////////////////////
-function OnPageHideThisPage(){
-   alert("PageHide");
-SaveScrollPosition(`moreuses`);
-if (document.getElementById('500msQA').checked) {
-  localStorage.setItem("QAms", 500);
-}
-else if (document.getElementById('1000msQA').checked) {
-  localStorage.setItem("QAms", 1000);
-}
-else if (document.getElementById('2000msQA').checked) {
-  localStorage.setItem("QAms", 2000);
-}
-else if (document.getElementById('3000msQA').checked) {
-  localStorage.setItem("QAms", 3000);
-}
-else if (document.getElementById('4000msQA').checked) {
-  localStorage.setItem("QAms", 4000);
-}
 } */
-
-// if tab away????
-window.addEventListener('pagehide', (event) => {
-  // Check if the page is being cached (bfcache)
-  if (event.persisted) {
-    alert('Page is entering bfcache.');
-  } else {
-    alert('Page is being unloaded.');
-    // Send final data here using Beacon API
-  }
-});
+}
 
 
-// Test to speech//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-const cardArray = [
-  "Ace of Spades",
-  "Tiger Woods",
-  "Ace of Diamonds",
-  "Taylor Swift",
-  "Ace of Hearts",
-  "Zendaya",
-  "Ace of Spades",
-  "Thor",
-]; 
 
-// rediobutton change event//////////////////////////////////////////////////////
+// Text to Speech Stuff
+// QAms rediobutton change event//////////////////////////////////////////////////////
 var QAmsValue;
 const QAmscontainer = document.getElementById('OAmsDiv');
 QAmscontainer.addEventListener('change', (event) => {
@@ -439,23 +420,78 @@ QAmscontainer.addEventListener('change', (event) => {
           // alert(QAmsValue);
            localStorage.setItem("QAms", QAmsValue);
     }
-  }
- 
+  } 
 });
 
+// whatsfirst rediobutton change event//////////////////////////////////////////////////////
+var whatsfirstValue;
+const whatsfirstcontainer = document.getElementById('whatsfirstDiv');
+whatsfirstcontainer.addEventListener('change', (event) => {
+  // We need to make sure the change came from one of our shipping radio buttons
+  if (event.target.name === 'whatsfirst') {
+    // const selectedQAmsValue = event.target.value;
+    // alert(selectedQAmsValue);
+    whatsfirstValue = event.target.value;
+    // alert(QAmsValue);
+    if (whatsfirstValue == "card") {
+        // alert(whatsfirstValue);
+        localStorage.setItem("whatsfirst", whatsfirstValue);
+    }
+    else if (whatsfirstValue == "image"){
+        // alert(whatsfirstValue);
+        localStorage.setItem("whatsfirst", whatsfirstValue);
+    }
+    
+  } 
+});
+
+// Sentences to speech//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+const cardArray = [
+  "Ace of Clubs",
+  "Tiger Woods",
+  "Jack of Clubs",
+  "Jack Nicklaus",
+  "Queen of Clubs",
+  "Annika Sorenstam",
+  "King of Clubs",
+  "Arnold Palmer",
+ 
+  "Ace of Diamonds",
+  "Taylor Swift",
+  "Jack of Diamonds",
+  "Jack White",
+  "Queen of Diamonds",
+  "Tina Turner",
+  "King of Diamonds",
+  "Elvis", 
+  
+  "Ace of Hearts",
+  "Deborah",
+  "Jack of Hearts",
+  "Jacqueline Bisset",
+  "Queen of Hearts",
+  "Denise",
+  "King of Hearts",
+  "Barbara",
+
+  "Ace of Spades",
+  "Thor",
+  "Jack of Spades",
+  "Jack Sparrow",
+  "Queen of Spades",
+  "Wonder Woman",
+  "King of Spades",
+  "Aquaman",
+
+]; 
 
 
-
-
-
-
-
-// Sets up button s if speechSynthesis supported
+// Sets up buttons if speechSynthesis supported////////////////////////////////////////////////////////////////////////////////////
 const synth = window.speechSynthesis;
 if ('speechSynthesis' in window) {
     synth.cancel();
     // alert("reload");
-    document.getElementById("play").disabled = false;
+    document.getElementById("speak").disabled = false;
     if (synth.speaking) { /* stop narration */
         /* for safari */
         // alert("reload2");
@@ -468,15 +504,121 @@ if ('speechSynthesis' in window) {
     alert("Text to sppech not supported on this browser");
 }
 
+// ruit Called from play button (id="speak")
+const QQmsValue =100;
+function runit() {
+  // alert("runit");
+  // alert(QAmsValue);
+  // alert(pausebetweenQQ);
+  // speakWithPause(cardArray, pausebetweenQA, pausebetweenQQ);
+  document.getElementById("500msQA").disabled = true;
+  document.getElementById("1000msQA").disabled = true;
+  document.getElementById("2000msQA").disabled = true;
+  document.getElementById("3000msQA").disabled = true;
+  document.getElementById("4000msQA").disabled = true;
+  document.getElementById("cardfirst").disabled=true;
+  document.getElementById("imagefirst").disabled=true;
+  if (whatsfirstValue == "image"){
+    const reversed = cardArray.reverse();
+   speakWithPause(reversed, QAmsValue, QQmsValue);
+  }
+  else{
+  speakWithPause(cardArray, QAmsValue, QQmsValue);
+  }
+  // speakWithPause(cardArray, QAmsValue, QQmsValue);
+}
+// speakWithPause()
+function speakWithPause(sentences, pauseQA, pauseQQ) {
+  document.getElementById("speak").disabled = true;
+  document.getElementById("pause").disabled = false;
+  document.getElementById("resume").disabled = true;
+  document.getElementById("stop").disabled = false;
+  document.getElementById("cardfirst").disabled=true;
+  document.getElementById("imagefirst").disabled=true;
 
+       
+  // alert("speakWithPause");
+  let index = 0;
 
-// Called from play button
-function Play(){
-alert("play1");
-alert(QAmsValue);
+  function speakNext() {
+    // if (index >= sentences.length) return;
+     if (index >= sentences.length){
+        // alert("done");
+       
+        document.getElementById("speak").disabled = false;
+        document.getElementById("pause").disabled = true;
+        document.getElementById("stop").disabled = true;
+        document.getElementById("resume").disabled = true;
+            document.getElementById("500msQA").disabled = false;
+            document.getElementById("1000msQA").disabled = false;
+            document.getElementById("2000msQA").disabled = false;
+            document.getElementById("3000msQA").disabled = false;
+            document.getElementById("4000msQA").disabled = false;
+            document.getElementById("cardfirst").disabled=true;
+            document.getElementById("imagefirst").disabled=true;
+        return;
+     } 
+
+    const utter = new SpeechSynthesisUtterance(sentences[index]);
+    speechSynthesis.speak(utter);
+
+    utter.onend = () => {
+      if (index % 2 === 1) {
+        // alert("Odd index + pauseQQ");
+        setTimeout(speakNext, pauseQQ); // pause between sentences
+        } else {
+        // alert("Even index" + pauseQA);
+        setTimeout(speakNext, pauseQA); // pause between sentences
+      }
+      // setTimeout(speakNext, pause); // pause between sentences
+      index++;
+      
+    };
+  }
+ speakNext();
+}
+
+function pause() {
+    if (synth.speaking && !synth.paused) {
+        synth.pause();
+        document.getElementById("pause").disabled = true;
+        document.getElementById("resume").disabled = false;
+        document.getElementById("stop").disabled = false;
+        document.getElementById("cardfirst").disabled=true;
+        document.getElementById("imagefirst").disabled=true;
+    }
+    // synth.pause(); 
+    //   alert("pause");
+}
+
+function resume() {
+    synth.resume();
+    document.getElementById("pause").disabled = false;
+    document.getElementById("resume").disabled = true;
+    document.getElementById("stop").disabled = false;
+    document.getElementById("cardfirst").disabled=true;
+    document.getElementById("imagefirst").disabled=true;
 }
 
 
+function stop() {
+    if (synth.speaking) {
+        /* for safari */
+        // flag = false; https://www.alebalweb-blog.com/85-text-to-speech-player-with-buttons-play-pause-stop-and-voice-choice.html
+        synth.cancel();
+        document.getElementById("pause").disabled = true;
+        document.getElementById("resume").disabled = true;
+        document.getElementById("stop").disabled = true;
+        document.getElementById("speak").disabled = false;
+        document.getElementById("500msQA").disabled = false;
+        document.getElementById("1000msQA").disabled = false;
+        document.getElementById("2000msQA").disabled = false;
+        document.getElementById("3000msQA").disabled = false;
+        document.getElementById("4000msQA").disabled = false;
+        document.getElementById("cardfirst").disabled=false;
+        document.getElementById("imagefirst").disabled=false;
+    }
+}
 
 
 // alert("end");
